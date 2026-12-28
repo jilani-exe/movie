@@ -4,13 +4,13 @@
 
 window.MYFLIX_VIDEOS = [
   {
-    title: "My Main Video",
-    category: "Featured",
-    year: "2026",
-    duration: "Full Video",
+    title: "Knocked Up",
+    category: "Rom",
+    year: "2007",
+    duration: "2h 12m",
     featured: true,
     desc: "Replace the YouTube link below with your Unlisted YouTube video URL.",
-    youtube: "https://www.youtube.com/watch?v=aqz-KE-bpKQ",
+    youtube: "https://youtu.be/eSkv8OPV-VA?si=Cvp10bixtSfqs09X",
     poster: ""
   },
   {
