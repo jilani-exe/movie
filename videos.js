@@ -21,6 +21,6 @@ window.MYFLIX_VIDEOS = [
     featured: false,
     desc: "After welcoming Gru Jr. (who seems intent on tormenting his dad), Gru and Lucy are forced to relocate under new identities when old rival Maxime Le Mal escapes prison. Alongside the family subplot, the movie leans into slapstick Minion chaos—including a squad of super-powered Mega Minions—while exploring parenthood, blending into a new community, and protecting the people you love.",
     youtube: "https://youtu.be/eSkv8OPV-VA?si=qygMjofLhZgoRS_O",
-    poster: ""
+    poster: "Knocked up.jpg"
   }
 ];
