@@ -8,6 +8,15 @@ const searchEl = document.getElementById("search");
 const modalEl = document.getElementById("player-modal");
 const ytFrameEl = document.getElementById("yt-frame");
 
+const FALLBACK_POSTER =
+  "data:image/svg+xml;charset=UTF-8," +
+  encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+      <rect width="640" height="360" fill="#181818"/>
+      <polygon points="290,140 370,180 290,220" fill="#e50914"/>
+    </svg>`
+  );
+
 function getYouTubeId(input) {
   const str = String(input || "").trim();
   if (/^[a-zA-Z0-9_-]{11}$/.test(str)) return str;
@@ -15,10 +24,40 @@ function getYouTubeId(input) {
   return match ? match[1] : "";
 }
 
+function getDriveId(input) {
+  const str = String(input || "").trim();
+  if (!str) return "";
+  const fileMatch = str.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+  if (fileMatch) return fileMatch[1];
+  const idMatch = str.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+  if (idMatch) return idMatch[1];
+  if (/^[a-zA-Z0-9_-]{20,}$/.test(str)) return str;
+  return "";
+}
+
+function getEmbedUrl(video) {
+  if (video.drive) {
+    const driveId = getDriveId(video.drive);
+    return driveId ? `https://drive.google.com/file/d/${driveId}/preview` : "";
+  }
+  if (video.youtube) {
+    const ytId = getYouTubeId(video.youtube);
+    return ytId ? `https://www.youtube-nocookie.com/embed/${ytId}?autoplay=1&rel=0&modestbranding=1` : "";
+  }
+  return "";
+}
+
 function getThumb(video, quality = "maxresdefault") {
   if (video.poster) return video.poster;
-  const id = getYouTubeId(video.youtube);
-  return id ? `https://img.youtube.com/vi/${id}/${quality}.jpg` : "";
+  if (video.drive) {
+    const driveId = getDriveId(video.drive);
+    return driveId ? `https://drive.google.com/thumbnail?id=${driveId}&sz=w800` : FALLBACK_POSTER;
+  }
+  if (video.youtube) {
+    const ytId = getYouTubeId(video.youtube);
+    return ytId ? `https://img.youtube.com/vi/${ytId}/${quality}.jpg` : FALLBACK_POSTER;
+  }
+  return FALLBACK_POSTER;
 }
 
 function renderHero() {
@@ -26,7 +65,8 @@ function renderHero() {
   if (!featured) return;
 
   const hiRes = getThumb(featured, "maxresdefault");
-  const fallback = getThumb(featured, "hqdefault");
+  const fallback = featured.youtube ? getThumb(featured, "hqdefault") : FALLBACK_POSTER;
+
   const img = new Image();
   img.onload = () => {
     heroEl.style.backgroundImage = `url('${img.naturalWidth > 120 ? hiRes : fallback}')`;
@@ -97,6 +137,9 @@ function renderCatalog() {
       img.alt = video.title;
       img.loading = "lazy";
       img.src = getThumb(video, "hqdefault");
+      img.onerror = () => {
+        img.src = FALLBACK_POSTER;
+      };
 
       const info = document.createElement("div");
       info.className = "card-info";
@@ -119,14 +162,14 @@ function renderCatalog() {
 }
 
 function openPlayer(video) {
-  const id = getYouTubeId(video.youtube);
-  if (!id) {
-    alert(`Invalid YouTube URL or Video ID for: ${video.title}`);
+  const embedUrl = getEmbedUrl(video);
+  if (!embedUrl) {
+    alert(`Invalid video URL for: ${video.title}`);
     return;
   }
   document.getElementById("now-playing").textContent = video.title;
   document.getElementById("now-playing-meta").textContent = `${video.category} • ${video.year} • ${video.duration}`;
-  ytFrameEl.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1`;
+  ytFrameEl.src = embedUrl;
   modalEl.classList.add("open");
 }
 
