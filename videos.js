@@ -14,13 +14,13 @@ window.MYFLIX_VIDEOS = [
     poster: ""
   },
   {
-    title: "Sample Original Video (Google Drive)",
-    category: "From Drive",
-    year: "2026",
-    duration: "HD",
+    title: "Despicable Me 4",
+    category: "3D Animation",
+    year: "2024",
+    duration: "1h 53m",
     featured: false,
-    desc: "Paste your Google Drive share link (/file/d/FILE_ID/view) in the drive field.",
-    drive: "https://drive.google.com/file/d/YOUR_DRIVE_FILE_ID/view?usp=sharing",
+    desc: "After welcoming Gru Jr. (who seems intent on tormenting his dad), Gru and Lucy are forced to relocate under new identities when old rival Maxime Le Mal escapes prison. Alongside the family subplot, the movie leans into slapstick Minion chaos—including a squad of super-powered Mega Minions—while exploring parenthood, blending into a new community, and protecting the people you love.",
+    drive: "https://drive.google.com/file/d/11ZG07wvMJNoKzKSUGQCIb43ffHKqENwY/view?usp=sharing",
     poster: ""
   }
 ];
