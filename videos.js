@@ -5,11 +5,11 @@
 window.MYFLIX_VIDEOS = [
   {
     title: "Knocked Up",
-    category: "Rom",
+    category: "Rom-Com",
     year: "2007",
     duration: "2h 12m",
     featured: true,
-    desc: "Replace the YouTube link below with your Unlisted YouTube video URL.",
+    desc: "Watch it yourself. i can't describe.",
     youtube: "https://youtu.be/eSkv8OPV-VA?si=Cvp10bixtSfqs09X",
     poster: ""
   },
