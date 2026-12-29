@@ -6,10 +6,13 @@ let slides = [];
 let currentSlide = 0;
 let slideTimer = null;
 let isHeroHovered = false;
+let touchStartX = 0;
+let touchEndX = 0;
 
 const heroEl = document.getElementById("hero");
 const heroBgEl = document.getElementById("hero-bg");
 const heroContentEl = document.getElementById("hero-content");
+const heroDotsEl = document.getElementById("hero-dots");
 const heroThumbsEl = document.getElementById("hero-thumbs");
 const heroPrevEl = document.getElementById("hero-prev");
 const heroNextEl = document.getElementById("hero-next");
@@ -18,6 +21,7 @@ const catalogEl = document.getElementById("catalog");
 const searchEl = document.getElementById("search");
 const modalEl = document.getElementById("player-modal");
 const ytFrameEl = document.getElementById("yt-frame");
+const openExternalEl = document.getElementById("open-external");
 
 const FALLBACK_POSTER =
   "data:image/svg+xml;charset=UTF-8," +
@@ -54,6 +58,18 @@ function getEmbedUrl(video) {
   if (video.youtube) {
     const ytId = getYouTubeId(video.youtube);
     return ytId ? `https://www.youtube-nocookie.com/embed/${ytId}?autoplay=1&rel=0&modestbranding=1` : "";
+  }
+  return "";
+}
+
+function getDirectUrl(video) {
+  if (video.drive) {
+    const driveId = getDriveId(video.drive);
+    return driveId ? `https://drive.google.com/file/d/${driveId}/view` : "";
+  }
+  if (video.youtube) {
+    const ytId = getYouTubeId(video.youtube);
+    return ytId ? `https://www.youtube.com/watch?v=${ytId}` : "";
   }
   return "";
 }
@@ -98,6 +114,10 @@ function showSlide(index, animate = true) {
     document.getElementById("hero-desc").textContent = video.desc;
     document.getElementById("hero-play").onclick = () => openPlayer(video);
 
+    Array.from(heroDotsEl.children).forEach((dot, i) => {
+      dot.classList.toggle("active", i === currentSlide);
+    });
+
     Array.from(heroThumbsEl.children).forEach((btn, i) => {
       const isActive = i === currentSlide;
       btn.classList.toggle("active", isActive);
@@ -120,11 +140,26 @@ function showSlide(index, animate = true) {
   }
 }
 
-function renderHeroThumbs() {
+function renderHeroControls() {
+  heroDotsEl.innerHTML = "";
   heroThumbsEl.innerHTML = "";
+
   slides.forEach((video, index) => {
+    // Dot indicator for mobile
+    const dot = document.createElement("button");
+    dot.className = `hero-dot${index === currentSlide ? " active" : ""}`;
+    dot.type = "button";
+    dot.setAttribute("aria-label", `Go to slide ${index + 1}`);
+    dot.onclick = () => {
+      showSlide(index, true);
+      restartAutoSlide();
+    };
+    heroDotsEl.appendChild(dot);
+
+    // Thumbnail preview
     const btn = document.createElement("button");
     btn.className = `hero-thumb${index === currentSlide ? " active" : ""}`;
+    btn.type = "button";
     btn.title = video.title;
     btn.setAttribute("aria-label", `Show slide: ${video.title}`);
 
@@ -164,10 +199,9 @@ function restartAutoSlide() {
 function initHeroSlider() {
   const featuredList = VIDEOS.filter(v => v.featured);
   slides = featuredList.length ? featuredList : VIDEOS;
-
   if (!slides.length) return;
 
-  renderHeroThumbs();
+  renderHeroControls();
   showSlide(0, false);
 
   const showArrows = slides.length > 1;
@@ -186,6 +220,20 @@ function initHeroSlider() {
   heroEl.addEventListener("mouseenter", () => { isHeroHovered = true; });
   heroEl.addEventListener("mouseleave", () => { isHeroHovered = false; });
 
+  // Touch swipe support on mobile
+  heroEl.addEventListener("touchstart", (e) => {
+    touchStartX = e.changedTouches[0].screenX;
+  }, { passive: true });
+
+  heroEl.addEventListener("touchend", (e) => {
+    touchEndX = e.changedTouches[0].screenX;
+    const diff = touchStartX - touchEndX;
+    if (Math.abs(diff) > 45) {
+      showSlide(diff > 0 ? currentSlide + 1 : currentSlide - 1, true);
+      restartAutoSlide();
+    }
+  }, { passive: true });
+
   restartAutoSlide();
 }
 
@@ -195,6 +243,7 @@ function renderFilters() {
 
   categories.forEach(cat => {
     const btn = document.createElement("button");
+    btn.type = "button";
     btn.className = `filter-pill${cat === activeCategory ? " active" : ""}`;
     btn.textContent = cat;
     btn.onclick = () => {
@@ -270,19 +319,59 @@ function renderCatalog() {
 
 function openPlayer(video) {
   const embedUrl = getEmbedUrl(video);
+  const directUrl = getDirectUrl(video);
   if (!embedUrl) {
     alert(`Invalid video URL for: ${video.title}`);
     return;
   }
+
   document.getElementById("now-playing").textContent = video.title;
   document.getElementById("now-playing-meta").textContent = `${video.category} • ${video.year} • ${video.duration}`;
+  openExternalEl.href = directUrl || embedUrl;
   ytFrameEl.src = embedUrl;
+
   modalEl.classList.add("open");
+  document.body.classList.add("modal-open");
 }
 
 function closePlayer() {
   ytFrameEl.src = "";
   modalEl.classList.remove("open");
+  document.body.classList.remove("modal-open");
+}
+
+// Mobile bottom nav actions
+function setActiveMobileTab(activeBtn) {
+  document.querySelectorAll(".mobile-nav-btn").forEach(b => b.classList.remove("active"));
+  activeBtn.classList.add("active");
+}
+
+const navHomeEl = document.getElementById("nav-home");
+const navSearchEl = document.getElementById("nav-search");
+const navCategoriesEl = document.getElementById("nav-categories");
+
+if (navHomeEl) {
+  navHomeEl.onclick = () => {
+    setActiveMobileTab(navHomeEl);
+    activeCategory = "All";
+    searchEl.value = "";
+    renderFilters();
+    renderCatalog();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+}
+if (navSearchEl) {
+  navSearchEl.onclick = () => {
+    setActiveMobileTab(navSearchEl);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    setTimeout(() => searchEl.focus(), 200);
+  };
+}
+if (navCategoriesEl) {
+  navCategoriesEl.onclick = () => {
+    setActiveMobileTab(navCategoriesEl);
+    filterBarEl.scrollIntoView({ behavior: "smooth", block: "center" });
+  };
 }
 
 document.getElementById("close-modal").onclick = closePlayer;
