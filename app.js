@@ -1,7 +1,18 @@
 const VIDEOS = Array.isArray(window.MYFLIX_VIDEOS) ? window.MYFLIX_VIDEOS : [];
+const SLIDE_INTERVAL_MS = 6000; // Auto-slide every 6 seconds
+
 let activeCategory = "All";
+let slides = [];
+let currentSlide = 0;
+let slideTimer = null;
+let isHeroHovered = false;
 
 const heroEl = document.getElementById("hero");
+const heroBgEl = document.getElementById("hero-bg");
+const heroContentEl = document.getElementById("hero-content");
+const heroThumbsEl = document.getElementById("hero-thumbs");
+const heroPrevEl = document.getElementById("hero-prev");
+const heroNextEl = document.getElementById("hero-next");
 const filterBarEl = document.getElementById("filter-bar");
 const catalogEl = document.getElementById("catalog");
 const searchEl = document.getElementById("search");
@@ -60,26 +71,122 @@ function getThumb(video, quality = "maxresdefault") {
   return FALLBACK_POSTER;
 }
 
-function renderHero() {
-  const featured = VIDEOS.find(v => v.featured) || VIDEOS[0];
-  if (!featured) return;
-
-  const hiRes = getThumb(featured, "maxresdefault");
-  const fallback = featured.youtube ? getThumb(featured, "hqdefault") : FALLBACK_POSTER;
+function applyHeroBackground(video) {
+  const hiRes = getThumb(video, "maxresdefault");
+  const fallback = video.youtube ? getThumb(video, "hqdefault") : FALLBACK_POSTER;
 
   const img = new Image();
   img.onload = () => {
-    heroEl.style.backgroundImage = `url('${img.naturalWidth > 120 ? hiRes : fallback}')`;
+    const url = img.naturalWidth > 120 ? hiRes : fallback;
+    heroBgEl.style.backgroundImage = `url('${url}')`;
   };
   img.onerror = () => {
-    heroEl.style.backgroundImage = `url('${fallback}')`;
+    heroBgEl.style.backgroundImage = `url('${fallback}')`;
   };
   img.src = hiRes;
+}
 
-  document.getElementById("hero-meta").textContent = `${featured.year} • ${featured.duration}`;
-  document.getElementById("hero-title").textContent = featured.title;
-  document.getElementById("hero-desc").textContent = featured.desc;
-  document.getElementById("hero-play").onclick = () => openPlayer(featured);
+function showSlide(index, animate = true) {
+  if (!slides.length) return;
+  currentSlide = (index + slides.length) % slides.length;
+  const video = slides[currentSlide];
+
+  const updateContent = () => {
+    applyHeroBackground(video);
+    document.getElementById("hero-meta").textContent = `${video.category} • ${video.year} • ${video.duration}`;
+    document.getElementById("hero-title").textContent = video.title;
+    document.getElementById("hero-desc").textContent = video.desc;
+    document.getElementById("hero-play").onclick = () => openPlayer(video);
+
+    Array.from(heroThumbsEl.children).forEach((btn, i) => {
+      const isActive = i === currentSlide;
+      btn.classList.toggle("active", isActive);
+      if (isActive) {
+        btn.scrollIntoView({ behavior: "smooth", inline: "nearest", block: "nearest" });
+      }
+    });
+  };
+
+  if (animate) {
+    heroBgEl.classList.add("fading");
+    heroContentEl.classList.add("fading");
+    setTimeout(() => {
+      updateContent();
+      heroBgEl.classList.remove("fading");
+      heroContentEl.classList.remove("fading");
+    }, 180);
+  } else {
+    updateContent();
+  }
+}
+
+function renderHeroThumbs() {
+  heroThumbsEl.innerHTML = "";
+  slides.forEach((video, index) => {
+    const btn = document.createElement("button");
+    btn.className = `hero-thumb${index === currentSlide ? " active" : ""}`;
+    btn.title = video.title;
+    btn.setAttribute("aria-label", `Show slide: ${video.title}`);
+
+    const img = document.createElement("img");
+    img.src = getThumb(video, "hqdefault");
+    img.alt = video.title;
+    img.onerror = () => {
+      img.src = FALLBACK_POSTER;
+    };
+
+    btn.appendChild(img);
+    btn.onclick = () => {
+      showSlide(index, true);
+      restartAutoSlide();
+    };
+    heroThumbsEl.appendChild(btn);
+  });
+}
+
+function stopAutoSlide() {
+  if (slideTimer) {
+    clearInterval(slideTimer);
+    slideTimer = null;
+  }
+}
+
+function restartAutoSlide() {
+  stopAutoSlide();
+  if (slides.length <= 1) return;
+  slideTimer = setInterval(() => {
+    if (!isHeroHovered && !modalEl.classList.contains("open")) {
+      showSlide(currentSlide + 1, true);
+    }
+  }, SLIDE_INTERVAL_MS);
+}
+
+function initHeroSlider() {
+  const featuredList = VIDEOS.filter(v => v.featured);
+  slides = featuredList.length ? featuredList : VIDEOS;
+
+  if (!slides.length) return;
+
+  renderHeroThumbs();
+  showSlide(0, false);
+
+  const showArrows = slides.length > 1;
+  heroPrevEl.style.display = showArrows ? "flex" : "none";
+  heroNextEl.style.display = showArrows ? "flex" : "none";
+
+  heroPrevEl.onclick = () => {
+    showSlide(currentSlide - 1, true);
+    restartAutoSlide();
+  };
+  heroNextEl.onclick = () => {
+    showSlide(currentSlide + 1, true);
+    restartAutoSlide();
+  };
+
+  heroEl.addEventListener("mouseenter", () => { isHeroHovered = true; });
+  heroEl.addEventListener("mouseleave", () => { isHeroHovered = false; });
+
+  restartAutoSlide();
 }
 
 function renderFilters() {
@@ -187,6 +294,6 @@ document.addEventListener("keydown", (e) => {
 });
 searchEl.addEventListener("input", renderCatalog);
 
-renderHero();
+initHeroSlider();
 renderFilters();
 renderCatalog();
