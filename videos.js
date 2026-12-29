@@ -32,88 +32,88 @@ window.MYFLIX_VIDEOS = [
     featured: true,
     desc: "When Amy Elliott Dunne vanishes from their home in Carthage, Missouri, clues and public scrutiny quickly turn husband Nick Dunne into the prime suspect. Without giving away the entire middle, the story hinges on unreliable narration and calculated manipulation—and culminates seven weeks after Amy's return in a live TV interview. Expecting Nick to leave and expose her, Amy reveals she is pregnant using Nick's frozen sperm from a fertility clinic; Nick reacts violently, yet feels trapped by responsibility and stays with her on air, leaving his twin sister Margo horrified.",
     drive: "https://drive.google.com/file/d/1XlS6BXZOxJI-nZ3EUHkIy-i5VxJbnPZn/view?usp=sharing",
-    poster: "gonegirl"
+    poster: "gonegirl.jpg"
   },
   {
-    title: "Drive Video 4",
-    category: "Featured",
-    year: "2026",
-    duration: "HD",
+    title: "How To Lose a Guy In 10 Days",
+    category: "Rom-Com",
+    year: "2003",
+    duration: "1h 56m",
     featured: true,
-    desc: "Short description for Drive Video 4.",
-    drive: "https://drive.google.com/file/d/YOUR_DRIVE_FILE_ID_4/view?usp=sharing",
-    poster: ""
+    desc: "An advertising executive and ladies' man, to win a big campaign, bets that he can make a woman fall in love with him in 10 days.",
+    drive: "https://drive.google.com/file/d/124w319P3xISBma-MMIaXsVxZIyVUfwL6/view?usp=sharing",
+    poster: "howtolose.jpg"
   },
   {
-    title: "Drive Video 5",
-    category: "From Drive",
-    year: "2026",
-    duration: "HD",
+    title: "Aladdin",
+    category: "Fantasy",
+    year: "2019",
+    duration: "2h 8m",
     featured: true,
-    desc: "Short description for Drive Video 5.",
-    drive: "https://drive.google.com/file/d/YOUR_DRIVE_FILE_ID_5/view?usp=sharing",
-    poster: ""
+    desc: "Aladdin, a kind thief, woos Jasmine, the princess of Agrabah, with the help of Genie. When Jafar, the grand vizier, tries to usurp the king, Jasmine, Aladdin and Genie must stop him from succeeding.",
+    drive: "https://drive.google.com/file/d/1i9RPpw8hDkfCSFdewjX9lwpJvBXf5Olz/view?usp=sharing",
+    poster: "aladdin.jpg"
   },
   {
-    title: "Drive Video 6",
-    category: "From Drive",
-    year: "2026",
-    duration: "HD",
+    title: "Hotel Transylvania",
+    category: "3D Animation",
+    year: "2012",
+    duration: "1h 31m",
     featured: true,
-    desc: "Short description for Drive Video 6.",
-    drive: "https://drive.google.com/file/d/YOUR_DRIVE_FILE_ID_6/view?usp=sharing",
-    poster: ""
+    desc: "Dracula, who operates a high-end resort away from the human world, goes into overprotective mode when a boy discovers the resort and falls for the count's teenaged daughter.",
+    drive: "https://drive.google.com/file/d/1KrSPbsLOJEMHP9T2QO7mVZMwB6xnwznt/view?usp=sharing",
+    poster: "hotel.jpg"
   },
   {
-    title: "Drive Video 7",
-    category: "From Drive",
-    year: "2026",
-    duration: "HD",
+    title: "Hotel Transylvania 2",
+    category: "3D Animation",
+    year: "2015",
+    duration: "1h 29m",
     featured: true,
-    desc: "Short description for Drive Video 7.",
-    drive: "https://drive.google.com/file/d/YOUR_DRIVE_FILE_ID_7/view?usp=sharing",
-    poster: ""
+    desc: "Dracula and his friends try to bring out the monster in his half human, half vampire grandson in order to keep Mavis from leaving the hotel.",
+    drive: "https://drive.google.com/file/d/1Yj4aQjiZxf7WrCr7ZRAKPWIPpHTBWdbZ/view?usp=sharing",
+    poster: "hotel2.jpg"
   },
   {
-    title: "Drive Video 8",
-    category: "From Drive",
-    year: "2026",
-    duration: "HD",
+    title: "Hotel Transylvania 3: Summer Vacation",
+    category: "3D Animation",
+    year: "2018",
+    duration: "1h 37m",
     featured: true,
-    desc: "Short description for Drive Video 8.",
-    drive: "https://drive.google.com/file/d/YOUR_DRIVE_FILE_ID_8/view?usp=sharing",
-    poster: ""
+    desc: "Count Dracula and company participate in a cruise for sea-loving monsters, unaware that their boat is being commandeered by the monster-hating Van Helsing family.",
+    drive: "https://drive.google.com/file/d/1MfZOLDwGtG9IT49x_8-M1xQOrvMPeiPU/view?usp=sharing",
+    poster: "hotel3.jpg"
   },
   {
-    title: "Drive Video 9",
-    category: "From Drive",
-    year: "2026",
-    duration: "HD",
+    title: "Hotel Transylvania 4: Transformania",
+    category: "3D Animation",
+    year: "2022",
+    duration: "1h 27m",
     featured: true,
-    desc: "Short description for Drive Video 9.",
-    drive: "https://drive.google.com/file/d/YOUR_DRIVE_FILE_ID_9/view?usp=sharing",
-    poster: ""
+    desc: "After one experiment, Johnny turns into a monster and everyone else becomes human. Now it has to be seen whether they will be able to reverse this experiment.",
+    drive: "https://drive.google.com/file/d/1C54zXpkFamL1EZVIdmeysb-Lt_xPJnh9/view?usp=sharing",
+    poster: "hotel4.jpg"
   },
   {
-    title: "Drive Video 10",
-    category: "From Drive",
-    year: "2026",
-    duration: "HD",
+    title: "Big Hero 6",
+    category: "3D Animation",
+    year: "2014",
+    duration: "1h 42m",
     featured: true,
-    desc: "Short description for Drive Video 10.",
-    drive: "https://drive.google.com/file/d/YOUR_DRIVE_FILE_ID_10/view?usp=sharing",
-    poster: ""
+    desc: "The story takes place in San Fransokyo, an alternate-future metropolis blending San Francisco and Tokyo architecture after a rebuilt 1906 earthquake. Following a personal tragedy, Hiro upgrades Baymax—originally built by his older brother Tadashi—and outfits a crew of tech-savvy classmates with high-tech gear to uncover a dangerous plot.",
+    drive: "https://drive.google.com/file/d/1KUuasZMd-61cnadeP2Q-fkUFb0zZo35_/view?usp=sharing",
+    poster: "bighero.jpg"
   },
 
   // --- 1 YouTube Video ---
   {
-    title: "YouTube Video 1",
-    category: "From YouTube",
-    year: "2026",
-    duration: "HD",
+    title: "Lucky The Racer",
+    category: "Allu Bhai",
+    year: "2014",
+    duration: "2h 8m",
     featured: true,
-    desc: "Short description for your YouTube video.",
-    youtube: "https://www.youtube.com/watch?v=YOUR_YOUTUBE_VIDEO_ID",
-    poster: ""
+    desc: "Two brothers have two different approaches to life. While one brother follows rules and regulations, the other does things his own way.",
+    youtube: "https://youtu.be/eQ2_sz1VU-k?si=KsPSo3GmM3ID4hBH",
+    poster: "racer.jpg"
   }
 ];
