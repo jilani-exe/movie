@@ -2,10 +2,15 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#141414" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>MyFlix</title>
   <!-- Tab bar SVG logo -->
   <link rel="icon" type="image/svg+xml" href="logo.svg" />
+  <link rel="apple-touch-icon" href="logo.svg" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -36,6 +41,7 @@
         </div>
       </div>
 
+      <div class="hero-dots" id="hero-dots" aria-label="Slide indicators"></div>
       <div class="hero-thumbs" id="hero-thumbs" aria-label="Slide thumbnails"></div>
     </div>
   </section>
@@ -44,14 +50,33 @@
 
   <main id="catalog"></main>
 
+  <!-- Mobile Bottom Navigation (like Netflix app) -->
+  <nav class="mobile-nav" aria-label="Mobile navigation">
+    <button class="mobile-nav-btn active" id="nav-home" type="button">
+      <span class="mobile-nav-icon">⌂</span>
+      <span>Home</span>
+    </button>
+    <button class="mobile-nav-btn" id="nav-search" type="button">
+      <span class="mobile-nav-icon">⌕</span>
+      <span>Search</span>
+    </button>
+    <button class="mobile-nav-btn" id="nav-categories" type="button">
+      <span class="mobile-nav-icon">☰</span>
+      <span>Browse</span>
+    </button>
+  </nav>
+
   <!-- Video Player Modal -->
   <div class="modal" id="player-modal" role="dialog" aria-modal="true" aria-labelledby="now-playing">
     <div class="modal-bar">
-      <div>
+      <div class="modal-title-wrap">
         <strong id="now-playing"></strong>
         <div class="modal-meta" id="now-playing-meta"></div>
       </div>
-      <button class="btn btn-secondary" id="close-modal">✕ Close</button>
+      <div class="modal-actions">
+        <a class="btn btn-secondary modal-open-link" id="open-external" href="#" target="_blank" rel="noopener noreferrer">↗ Open</a>
+        <button class="btn btn-secondary" id="close-modal" type="button">✕ Close</button>
+      </div>
     </div>
     <div class="player-wrap">
       <iframe
@@ -59,8 +84,10 @@
         title="Video Player"
         allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
         allowfullscreen
+        webkitallowfullscreen
       ></iframe>
     </div>
+    <p class="modal-hint" id="modal-hint">If the embedded video asks for Desktop site on mobile, tap <strong>↗ Open</strong> above.</p>
   </div>
 
   <!-- Load your video list first, then the app logic -->
