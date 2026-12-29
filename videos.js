@@ -20,7 +20,7 @@ window.MYFLIX_VIDEOS = [
     year: "1999",
     duration: "2h 39m",
     featured: true,
-    desc: "After Alice Harford admits to harboring sexual fantasies about another man, her husband, Dr. William "Bill" Harford, spirals into jealousy and obsession. What starts as a domestic rupture pulls him through New York’s nightlife and into a masked, elite ritual where he’s dangerously out of his depth. Its core preoccupations—fidelity, power, illusion versus reality, and the gap between fantasy and consequence—play out with a dreamlike, Christmas-lit drift.",
+    desc: "After Alice Harford admits to harboring sexual fantasies about another man, her husband, Dr. William Bill Harford, spirals into jealousy and obsession. What starts as a domestic rupture pulls him through New York’s nightlife and into a masked, elite ritual where he’s dangerously out of his depth. Its core preoccupations—fidelity, power, illusion versus reality, and the gap between fantasy and consequence—play out with a dreamlike, Christmas-lit drift.",
     drive: "https://drive.google.com/file/d/1-PSq_28gRowXidCaDJ1rnEp3DEnhkZk8/view?usp=sharing",
     poster: "eyeswideshut.jpg"
   },
