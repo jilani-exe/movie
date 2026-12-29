@@ -51,7 +51,7 @@ window.MYFLIX_VIDEOS = [
     duration: "2h 8m",
     featured: true,
     desc: "Aladdin, a kind thief, woos Jasmine, the princess of Agrabah, with the help of Genie. When Jafar, the grand vizier, tries to usurp the king, Jasmine, Aladdin and Genie must stop him from succeeding.",
-    drive: "https://drive.google.com/file/d/1i9RPpw8hDkfCSFdewjX9lwpJvBXf5Olz/view?usp=sharing",
+    drive: "https://drive.google.com/file/d/17uU0oUxMBslJvHgp7pk2JRTVfaau7onJ/view?usp=sharing",
     poster: "aladdin.jpg"
   },
   {
